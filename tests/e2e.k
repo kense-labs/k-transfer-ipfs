@@ -21,5 +21,15 @@ fn main() {
     let h0 = transfer_ipfs::digest_of("");
     let rz = transfer_ipfs::fetch_content("bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi", "", h0, 0);
     assert(rz.ok && rz.verified_bytes == 0 && rz.integrity_ok);
+    // diagnostic coverage
+    assert(transfer_ipfs::ipfs_diagnostic(0) == "ok");
+    assert(transfer_ipfs::ipfs_diagnostic(1) == "invalid_ipfs_cid");
+    assert(transfer_ipfs::ipfs_diagnostic(2) == "payload_exceeds_block_limit");
+    assert(transfer_ipfs::ipfs_diagnostic(3) == "content_digest_mismatch");
+    assert(transfer_ipfs::ipfs_diagnostic(99) == "unknown_ipfs_error");
+    assert(transfer_ipfs::ipfs_diagnostic(-1) == "unknown_ipfs_error");
+    // edge coverage
+    let e4 = transfer_ipfs::fetch_content("QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbd0", "hello ipfs", h, 1024);
+    assert(!e4.ok && e4.rc == 1);
     print("E2E OK");
 }
