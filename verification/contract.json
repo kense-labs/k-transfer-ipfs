@@ -1,0 +1,8 @@
+{
+  "scope": "IPFS 内容寻址网关校验：识别 CIDv0 (Qm...) 与 CIDv1 (bafy...) 格式并验证拉取数据块完整性摘要。",
+  "domain": "CIDv0/CIDv1/非法 CID、数据块摘要一致与篡改、最大块尺寸边界组合。",
+  "mutant": [
+    "actual_hash != expected_hash",
+    "actual_hash == expected_hash"
+  ]
+}
