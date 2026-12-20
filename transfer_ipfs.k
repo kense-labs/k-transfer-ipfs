@@ -1,6 +1,6 @@
 namespace transfer_ipfs;
 import std;
-import .internal.core;
+import .internal.transfer_ipfs_core;
 
 struct FetchResult {
     ok:             bool = false,
@@ -19,7 +19,7 @@ fn ipfs_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn digest_of(payload: const u8[:]) -> u64 {
-    return core::content_hash(payload);
+    return transfer_ipfs_core::content_hash(payload);
 }
 
 fn fetch_content(
@@ -28,14 +28,14 @@ fn fetch_content(
     expected_hash: u64,
     max_bytes:     i64,
 ) -> FetchResult {
-    let ver = core::detect_cid_version(cid);
+    let ver = transfer_ipfs_core::detect_cid_version(cid);
     if ver < 0 {
         return FetchResult { ok: false, rc: 1, cid_version: -1, .. };
     }
     if max_bytes < 0 || payload.len > max_bytes {
         return FetchResult { ok: false, rc: 2, cid_version: ver, .. };
     }
-    let actual_hash = core::content_hash(payload);
+    let actual_hash = transfer_ipfs_core::content_hash(payload);
     if actual_hash != expected_hash {
         return FetchResult { ok: false, rc: 3, cid_version: ver, verified_bytes: 0, integrity_ok: false };
     }

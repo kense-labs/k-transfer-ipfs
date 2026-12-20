@@ -1,4 +1,4 @@
-namespace core;
+namespace transfer_ipfs_core;
 import std;
 
 fn is_b58(c: u8) -> bool {
