@@ -10,7 +10,7 @@ struct FetchResult {
     integrity_ok:   bool = false,
 }
 
-fn ipfs_diagnostic(rc: i64) -> const u8[:] {
+inline fn ipfs_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_ipfs_cid"; }
     if rc == 2 { return "payload_exceeds_block_limit"; }
@@ -18,11 +18,11 @@ fn ipfs_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_ipfs_error";
 }
 
-fn digest_of(payload: const u8[:]) -> u64 {
+inline fn digest_of(payload: const u8[:]) -> u64 {
     return transfer_ipfs_core::content_hash(payload);
 }
 
-fn fetch_content(
+inline fn fetch_content(
     cid:           const u8[:],
     payload:       const u8[:],
     expected_hash: u64,
